@@ -24,7 +24,7 @@ function AdminBooksPage() {
   const [isEditing, setIsEditing] = useState(false)
 
   const fetchBooks = async () => {
-    const response = await fetch('http://localhost:5162/Books?pageSize=1000&pageNum=1')
+    const response = await fetch('https://books-johnson-backend-cgfgfrdga2a4grhb.francecentral-01.azurewebsites.net/Books?pageSize=1000&pageNum=1')
     const data: BookApiResponse = await response.json()
     setBooks(data.Books)
   }
@@ -49,14 +49,14 @@ function AdminBooksPage() {
     e.preventDefault()
 
     if (isEditing) {
-      await fetch(`http://localhost:5162/Books/${formData.BookID}`, {
+      await fetch(`https://books-johnson-backend-cgfgfrdga2a4grhb.francecentral-01.azurewebsites.net/Books/${formData.BookID}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       })
     } else {
       const bookToSend = { ...formData }
-      await fetch('http://localhost:5162/Books', {
+      await fetch('https://books-johnson-backend-cgfgfrdga2a4grhb.francecentral-01.azurewebsites.net/Books', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(bookToSend),
@@ -75,7 +75,7 @@ function AdminBooksPage() {
   }
 
   const handleDelete = async (id: number) => {
-    await fetch(`http://localhost:5162/Books/${id}`, {
+    await fetch(`https://books-johnson-backend-cgfgfrdga2a4grhb.francecentral-01.azurewebsites.net/Books/${id}`, {
       method: 'DELETE',
     })
 

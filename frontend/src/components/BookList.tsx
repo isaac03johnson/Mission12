@@ -36,7 +36,7 @@ function BookList() {
 
   useEffect(() => {
     const fetchCategories = async () => {
-      const response = await fetch('http://localhost:5162/Books/Categories')
+      const response = await fetch('https://books-johnson-backend-cgfgfrdga2a4grhb.francecentral-01.azurewebsites.net/Books/Categories')
       const data: string[] = await response.json()
       setCategories(data)
     }
@@ -47,7 +47,7 @@ function BookList() {
   useEffect(() => {
     const fetchBooks = async () => {
       const response = await fetch(
-        `http://localhost:5162/Books?pageSize=${pageSize}&pageNum=${currentPage}&sortOrder=${sortOrder}&category=${selectedCategory}`
+        `https://books-johnson-backend-cgfgfrdga2a4grhb.francecentral-01.azurewebsites.net/Books?pageSize=${pageSize}&pageNum=${currentPage}&sortOrder=${sortOrder}&category=${selectedCategory}`
       )
 
       const data: BookApiResponse = await response.json()
